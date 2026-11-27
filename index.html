@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>longcast</title>
 <meta name="description" content="A 35-day weather outlook for any place, pooled from open forecast models and set against 30 years of local climate.">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='black'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@100..700&display=swap" rel="stylesheet">
@@ -884,7 +884,7 @@ main>footer{margin-bottom:40px}
     </div>
 
     <details class="module panel month" open=""><summary class="module-title" id="cal-title">calendar</summary>
-      <div class="dow" aria-hidden="true"><span>mo</span><span>tu</span><span>we</span><span>th</span><span>fr</span><span>sa</span><span>su</span></div>
+      <div class="dow" aria-hidden="true"><span>su</span><span>mo</span><span>tu</span><span>we</span><span>th</span><span>fr</span><span>sa</span></div>
       <div class="cal" id="cal"></div>
       <div class="cdet open" id="cdet" aria-live="polite"></div>
     </details>
@@ -1898,7 +1898,7 @@ function precipTypeLabel(r) {
 
 function renderCal() {
   const rows = st.model.rows;
-  const lead = (parseD(rows[0].date).getUTCDay() + 6) % 7;
+  const lead = parseD(rows[0].date).getUTCDay();   // weeks start on Sunday
   let h = '';
   for (let i = 0; i < lead; i++) h += '<div class="cell blank" aria-hidden="true"></div>';
   rows.forEach((r, i) => {
@@ -2016,7 +2016,7 @@ function renderChart() {
   }
   const ry = m.t + ph + 10, rh = 14;
   rows.forEach((r, i) => {
-    if (parseD(r.date).getUTCDay() !== 1) return;
+    if (parseD(r.date).getUTCDay() !== 0) return;   // week lines on Sundays, matching the calendar
     s += `<line class="g" x1="${f1(x(i))}" x2="${f1(x(i))}" y1="${m.t}" y2="${ry + rh}"/><text x="${f1(x(i))}" y="${H - 6}" text-anchor="middle">${label(r.date)}</text>`;
   });
   runs((r) => isNum(r.p10) && isNum(r.p90)).forEach((run) => {

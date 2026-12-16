@@ -834,6 +834,18 @@ main>footer{margin-bottom:40px}
 /* the locator map is clickable: pick a spot to forecast it */
 .locmap svg{cursor:crosshair}
 
+
+/* desktop: everything 25% smaller than before (type, page width and weather icons) */
+@media (min-width:1200px){
+  :root{--s:clamp(9px,.54vw,9.75px);--m:clamp(10.5px,.66vw,11.25px);--l:clamp(15px,1.01vw,18px);--xl:clamp(27px,2.03vw,31.5px);--xxl:clamp(39px,3.23vw,48px);--zip:clamp(27px,2.25vw,34.5px)}
+  main{max-width:calc(900px + 36px);padding-left:18px;padding-right:18px}
+  .status{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+  .head{font-size:clamp(21px,1.5vw,24px)}
+  .cell .wxmini{width:18px;height:18px;min-width:18px;flex:0 0 18px}
+}
+@media (min-width:1100px) and (min-height:800px){
+  main{max-width:calc(900px + 36px);padding-left:18px;padding-right:18px}
+}
 </style>
 </head>
 <body class="idle">
